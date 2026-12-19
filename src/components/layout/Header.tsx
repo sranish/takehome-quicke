@@ -1,7 +1,6 @@
 import { Link, useLocation } from 'react-router'
 import { Icon } from '@/components/ui/Icon'
-import { IconButton, IconLink } from '@/components/ui/IconButton'
-import { toast } from '@/components/ui/Toast'
+import { IconLink } from '@/components/ui/IconButton'
 import { VisuallyHidden } from '@/components/ui/VisuallyHidden'
 import { selectCount, useBag } from '@/store/bag'
 import { useWishlist } from '@/store/wishlist'
@@ -18,15 +17,6 @@ function bagLabel(count: number) {
 function savedLabel(count: number) {
   if (count === 0) return 'Saved lots, none'
   return count === 1 ? 'Saved lots, 1' : `Saved lots, ${count}`
-}
-
-function announceSaved(count: number) {
-  if (count === 0) {
-    toast({ message: 'Nothing saved yet. Use the heart on a lot to keep it.' })
-  } else {
-    const lots = count === 1 ? '1 lot' : `${count} lots`
-    toast({ message: `${lots} saved. Each one carries a filled heart in the catalogue.` })
-  }
 }
 
 function Wordmark() {
@@ -52,11 +42,11 @@ function StoreActions() {
 
   return (
     <div className="flex items-center gap-1">
-      <IconButton
+      <IconLink
+        to="/?saved=1"
         icon="heart"
         aria-label={savedLabel(savedCount)}
         count={savedCount}
-        onClick={() => announceSaved(savedCount)}
       />
       <IconLink to="/bag" icon="bag" aria-label={bagLabel(bagCount)} count={bagCount} />
       <span aria-live="polite">
