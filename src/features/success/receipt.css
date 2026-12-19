@@ -1,0 +1,43 @@
+.receipt-stamp {
+  transform: rotate(-7deg);
+}
+
+.receipt-tear {
+  height: 7px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7' preserveAspectRatio='none'%3E%3Cpath d='M0 0 6 6 12 0z' fill='%23f1f1ec'/%3E%3Cpath d='M0 0 6 6 12 0' fill='none' stroke='%2314150f'/%3E%3C/svg%3E");
+  background-size: 12px 7px;
+  background-repeat: round no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .receipt-stamp {
+    animation: receipt-stamp-land 420ms var(--ease-out) backwards;
+  }
+
+  .receipt-rows {
+    animation: receipt-rows-wipe 600ms var(--ease-draw) 380ms backwards;
+  }
+}
+
+@keyframes receipt-stamp-land {
+  from {
+    opacity: 0;
+    transform: rotate(-14deg) scale(1.6);
+  }
+}
+
+@keyframes receipt-rows-wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (width < 900px) {
+  :root:has(.receipt-bar) {
+    --toast-offset: 61px;
+  }
+}
