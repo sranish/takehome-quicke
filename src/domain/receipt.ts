@@ -1,7 +1,8 @@
-import { formatPhone } from './address'
+import { cityLine, formatPhone } from './address'
 import { formatDateTime, formatDay, formatTime } from './delivery'
 import { formatINR } from './money'
 import { paymentMethodLabel } from './payment'
+import { plural } from './plural'
 import type { Address, Order, OrderLine } from './types'
 
 const WIDTH = 46
@@ -51,7 +52,7 @@ export function addressLines(address: Address): string[] {
     `${address.name} (${address.tag})`,
     address.line1,
     address.line2,
-    `${address.city}, ${address.state} ${address.pincode}`,
+    cityLine(address),
     `Phone ${formatPhone(address.phone)}`,
   ].filter((line) => line.trim() !== '')
 }
@@ -61,8 +62,7 @@ export function receiptFileName(order: Order): string {
 }
 
 export function orderSummary(order: Order): string {
-  const count = orderItemCount(order)
-  const items = count === 1 ? '1 item' : `${count} items`
+  const items = plural(orderItemCount(order), 'item')
   const eta = new Date(order.etaDate)
   const landing =
     order.slot.kind === 'window'

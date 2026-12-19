@@ -78,10 +78,10 @@ export function rankCoupons(coupons: Coupon[], lines: DetailedLine[], now: Date)
     .sort(compareRanked)
 }
 
-export function bestCoupon(coupons: Coupon[], lines: DetailedLine[], now: Date): Coupon | null {
-  const top = rankCoupons(coupons, lines, now)[0]
+export function bestOf(ranked: RankedCoupon[]): { coupon: Coupon; discount: number } | null {
+  const top = ranked[0]
   if (!top || top.evaluation.status !== 'available' || top.evaluation.discount === 0) return null
-  return top.coupon
+  return { coupon: top.coupon, discount: top.evaluation.discount }
 }
 
 export function validateCode(

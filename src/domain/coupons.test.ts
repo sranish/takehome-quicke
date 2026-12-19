@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { makeCoupon, makeLines, NOW } from '@/domain/fixtures'
-import { bestCoupon, evaluateCoupon, findCoupon, rankCoupons, validateCode } from './coupons'
+import { makeCoupon, makeLines, NOW } from '@/test/fixtures'
+import type { Coupon, DetailedLine } from './types'
+import { bestOf, evaluateCoupon, findCoupon, rankCoupons, validateCode } from './coupons'
 
 const expired = new Date(2026, 11, 12, 23, 59).toISOString()
 
@@ -104,7 +105,7 @@ describe('evaluateCoupon', () => {
   })
 })
 
-describe('rankCoupons and bestCoupon', () => {
+describe('rankCoupons and bestOf', () => {
   const flat200 = makeCoupon({ code: 'FLAT200', kind: 'flat', value: 200, minOrder: 1499 })
   const percent15 = makeCoupon({
     code: 'PCT15',
@@ -116,22 +117,24 @@ describe('rankCoupons and bestCoupon', () => {
   const big = makeCoupon({ code: 'BIG500', kind: 'flat', value: 500, minOrder: 7999 })
   const old = makeCoupon({ code: 'OLD', expiresAt: expired })
   const all = [old, big, flat200, percent15]
+  const bestCode = (coupons: Coupon[], lines: DetailedLine[]) =>
+    bestOf(rankCoupons(coupons, lines, NOW))?.coupon.code ?? null
 
   it('picks the largest available discount', () => {
-    expect(bestCoupon(all, makeLines([{ price: 1500 }]), NOW)?.code).toBe('PCT15')
-    expect(bestCoupon(all, makeLines([{ price: 1000 }]), NOW)?.code).toBe('PCT15')
-    expect(bestCoupon(all, makeLines([{ price: 8000 }]), NOW)?.code).toBe('BIG500')
+    expect(bestCode(all, makeLines([{ price: 1500 }]))).toBe('PCT15')
+    expect(bestCode(all, makeLines([{ price: 1000 }]))).toBe('PCT15')
+    expect(bestCode(all, makeLines([{ price: 8000 }]))).toBe('BIG500')
   })
 
   it('breaks a tie with the earliest expiry', () => {
     const later = makeCoupon({ code: 'LATER', expiresAt: new Date(2026, 11, 30).toISOString() })
     const sooner = makeCoupon({ code: 'SOONER', expiresAt: new Date(2026, 11, 22).toISOString() })
-    expect(bestCoupon([later, sooner], makeLines([{ price: 2000 }]), NOW)?.code).toBe('SOONER')
+    expect(bestCode([later, sooner], makeLines([{ price: 2000 }]))).toBe('SOONER')
   })
 
   it('has no best coupon when nothing is available', () => {
-    expect(bestCoupon(all, makeLines([{ price: 500 }]), NOW)).toBeNull()
-    expect(bestCoupon(all, [], NOW)).toBeNull()
+    expect(bestCode(all, makeLines([{ price: 500 }]))).toBeNull()
+    expect(bestCode(all, [])).toBeNull()
   })
 
   it('lists available coupons first, then the nearest to unlocking, then the rest', () => {

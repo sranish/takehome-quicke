@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { makeCoupon, makeLines, makeProduct, NOW } from '@/domain/fixtures'
+import { makeCoupon, makeLines, makeProduct, NOW } from '@/test/fixtures'
 import { clampQty, computeTotals, DELIVERY_FEE, resolveLines } from './pricing'
 
 describe('clampQty', () => {

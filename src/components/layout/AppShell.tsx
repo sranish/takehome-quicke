@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { Toaster } from '@/components/ui/Toast'
 import { useRouteFocus } from '@/hooks/useRouteFocus'
+import ErrorBoundary from './ErrorBoundary'
 import Footer from './Footer'
 import Header from './Header'
 
@@ -11,7 +12,6 @@ function pageTitle(pathname: string) {
   if (pathname === '/bag/coupons') return 'Coupons · Kessler'
   if (pathname === '/checkout') return 'Checkout · Kessler'
   if (pathname.startsWith('/order/')) return 'Order · Kessler'
-  if (pathname === '/dev/kit') return 'Parts kit · Kessler'
   return 'Not found · Kessler'
 }
 
@@ -33,7 +33,9 @@ export default function AppShell() {
       </a>
       <Header />
       <main id="main" tabIndex={-1} className="pb-(--footer-h)">
-        <Outlet />
+        <ErrorBoundary key={pathname}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
       <Footer />
       <Toaster />

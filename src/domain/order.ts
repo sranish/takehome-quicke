@@ -1,3 +1,4 @@
+import { isAddress } from './address'
 import { estimateDelivery } from './delivery'
 import type { Address, DeliverySlot, DetailedLine, Order, Totals } from './types'
 
@@ -42,4 +43,48 @@ export function buildOrder(input: OrderInput): Order {
     slot: { ...input.slot },
     etaDate: estimateDelivery(input.slot, input.now).toISOString(),
   }
+}
+
+const ORDER_TEXT_FIELDS = ['id', 'placedAt', 'methodLabel', 'etaDate']
+const LINE_TEXT_FIELDS = ['productId', 'lot', 'name', 'variantLabel']
+const TOTAL_FIELDS = [
+  'mrpTotal',
+  'subtotal',
+  'productDiscount',
+  'couponDiscount',
+  'deliveryFee',
+  'freeDeliveryGap',
+  'payable',
+  'totalSavings',
+]
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null
+}
+
+function isOrderLine(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    LINE_TEXT_FIELDS.every((field) => typeof value[field] === 'string') &&
+    typeof value.qty === 'number' &&
+    typeof value.price === 'number'
+  )
+}
+
+export function isOrder(value: unknown): value is Order {
+  if (!isRecord(value)) return false
+  const { lines, totals, slot, couponCode } = value
+  return (
+    ORDER_TEXT_FIELDS.every((field) => typeof value[field] === 'string') &&
+    (couponCode === null || typeof couponCode === 'string') &&
+    Array.isArray(lines) &&
+    lines.every(isOrderLine) &&
+    isRecord(totals) &&
+    TOTAL_FIELDS.every((field) => typeof totals[field] === 'number') &&
+    isAddress(value.address) &&
+    isRecord(slot) &&
+    (slot.kind === 'express' || slot.kind === 'window') &&
+    typeof slot.label === 'string' &&
+    typeof slot.detail === 'string'
+  )
 }

@@ -7,10 +7,11 @@ import { Field } from '@/components/ui/Field'
 
 type CodeEntryProps = {
   lines: DetailedLine[]
+  now: Date
   onApply: (coupon: Coupon) => void
 }
 
-export function CodeEntry({ lines, onApply }: CodeEntryProps) {
+export function CodeEntry({ lines, now, onApply }: CodeEntryProps) {
   const [code, setCode] = useState('')
   const [error, setError] = useState('')
   const input = useRef<HTMLInputElement>(null)
@@ -22,7 +23,7 @@ export function CodeEntry({ lines, onApply }: CodeEntryProps) {
 
   function submit(event: FormEvent) {
     event.preventDefault()
-    const result = validateCode(code, coupons, lines, new Date())
+    const result = validateCode(code, coupons, lines, now)
     if (result.ok) {
       onApply(result.coupon)
       return

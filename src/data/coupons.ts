@@ -15,7 +15,7 @@ export const coupons: Coupon[] = [
   {
     code: 'SALVAGE200',
     title: `${formatINR(200)} off`,
-    description: `On bags of ${formatINR(1499)} or more.`,
+    description: 'Flat cut on any mix of lots.',
     terms: [`Bag value of ${formatINR(1499)} before delivery.`, ONE_PER_ORDER, NOT_ON_DELIVERY],
     kind: 'flat',
     value: 200,
@@ -25,7 +25,7 @@ export const coupons: Coupon[] = [
   {
     code: 'REENTRY15',
     title: `15% off, up to ${formatINR(300)}`,
-    description: `On bags of ${formatINR(999)} or more.`,
+    description: 'Any lots. Grows with the bag until the cap.',
     terms: [
       `Bag value of ${formatINR(999)} before delivery.`,
       `Discount stops at ${formatINR(300)}.`,
@@ -40,7 +40,7 @@ export const coupons: Coupon[] = [
   {
     code: 'ORBIT10',
     title: `10% off, up to ${formatINR(150)}`,
-    description: `On bags of ${formatINR(499)} or more.`,
+    description: 'Any lots. The lowest bar of the percentage cuts.',
     terms: [
       `Bag value of ${formatINR(499)} before delivery.`,
       `Discount stops at ${formatINR(150)}.`,
@@ -55,7 +55,7 @@ export const coupons: Coupon[] = [
   {
     code: 'FIRSTLOT',
     title: `${formatINR(100)} off`,
-    description: `For a first lot. Bags of ${formatINR(399)} or more.`,
+    description: 'For a first lot.',
     terms: [`Bag value of ${formatINR(399)} before delivery.`, ONE_PER_ORDER, NOT_ON_DELIVERY],
     kind: 'flat',
     value: 100,
@@ -65,7 +65,7 @@ export const coupons: Coupon[] = [
   {
     code: 'HEATSHIELD',
     title: `12% off, up to ${formatINR(450)}`,
-    description: `On bags of ${formatINR(3999)} or more.`,
+    description: 'For larger hauls.',
     terms: [
       `Bag value of ${formatINR(3999)} before delivery.`,
       `Discount stops at ${formatINR(450)}.`,
@@ -80,7 +80,7 @@ export const coupons: Coupon[] = [
   {
     code: 'DEBRIS500',
     title: `${formatINR(500)} off`,
-    description: `For heavy recoveries. Bags of ${formatINR(7999)} or more.`,
+    description: 'For heavy recoveries.',
     terms: [`Bag value of ${formatINR(7999)} before delivery.`, ONE_PER_ORDER, NOT_ON_DELIVERY],
     kind: 'flat',
     value: 500,
@@ -90,7 +90,7 @@ export const coupons: Coupon[] = [
   {
     code: 'FREEFALL',
     title: `20% off provisions, up to ${formatINR(250)}`,
-    description: `Provisions only. ${formatINR(299)} or more of them.`,
+    description: 'Provisions only. Other lots do not count.',
     terms: [
       'Counts provisions lots only. Other lots are ignored.',
       `Provisions worth ${formatINR(299)} before delivery.`,
@@ -107,7 +107,7 @@ export const coupons: Coupon[] = [
   {
     code: 'DECAY250',
     title: `${formatINR(250)} off`,
-    description: `On bags of ${formatINR(1999)} or more.`,
+    description: 'Flat cut on any mix of lots.',
     terms: [`Bag value of ${formatINR(1999)} before delivery.`, ONE_PER_ORDER, NOT_ON_DELIVERY],
     kind: 'flat',
     value: 250,

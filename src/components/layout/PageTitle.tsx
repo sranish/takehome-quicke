@@ -24,7 +24,7 @@ export default function PageTitle({ index, label, title, meta, calm = false }: P
             {title}
           </h1>
         ) : (
-          <h1 tabIndex={-1} className="display text-[clamp(52px,10vw,120px)] font-black">
+          <h1 tabIndex={-1} className="display text-[clamp(52px,min(10vw,14vh),120px)] font-black">
             <span className="slant">{title}</span>
           </h1>
         )}

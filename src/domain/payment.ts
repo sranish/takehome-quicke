@@ -1,5 +1,5 @@
 import { COD_LIMIT } from './pricing'
-import type { CardNetwork, PaymentRequest } from './types'
+import type { CardNetwork, PaymentMethodType, PaymentRequest } from './types'
 
 const UPI_PATTERN = /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z]{2,64}$/
 const CARD_MIN_DIGITS = 13
@@ -9,6 +9,12 @@ export const CARD_NETWORK_NAMES: Record<CardNetwork, string> = {
   visa: 'Visa',
   mastercard: 'Mastercard',
   rupay: 'RuPay',
+}
+
+const METHOD_TYPES: PaymentMethodType[] = ['upi', 'card', 'netbanking', 'cod']
+
+export function isPaymentMethodType(value: unknown): value is PaymentMethodType {
+  return METHOD_TYPES.some((type) => type === value)
 }
 
 export function digitsOnly(value: string): string {
@@ -69,14 +75,20 @@ export function validateCardNumber(value: string): string | null {
   if (digits.length > CARD_MAX_DIGITS) {
     return 'That card number is too long. Cards have 13 to 19 digits.'
   }
-  if (!luhn(digits)) {
+  if (/^(\d)\1+$/.test(digits) || !luhn(digits)) {
     return 'That card number does not check out. Look for a mistyped digit.'
   }
   return null
 }
 
 export function formatExpiry(value: string): string {
-  const typed = digitsOnly(value)
+  const [monthPart, yearPart = ''] = value.split('/')
+  const month = digitsOnly(monthPart)
+  const year = digitsOnly(yearPart)
+  const paddedMonth = value.includes('/') && /^[1-9]$/.test(month) ? `0${month}` : month
+  if (paddedMonth.length === 2 && /^20\d$/.test(year)) return `${paddedMonth}/${year}`
+
+  const typed = paddedMonth + (/^20\d\d/.test(year) ? year.slice(2, 4) : year)
   const digits = (Number(typed[0]) > 1 ? `0${typed}` : typed).slice(0, 4)
   if (digits.length <= 2) return digits
   return `${digits.slice(0, 2)}/${digits.slice(2)}`

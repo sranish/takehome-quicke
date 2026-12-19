@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { NOW } from '@/domain/fixtures'
+import { NOW } from '@/test/fixtures'
 import {
   estimateDelivery,
   formatDateTime,

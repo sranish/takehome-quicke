@@ -1,5 +1,5 @@
-import { resolveLines } from './pricing'
-import type { BagLine, Category, Coupon, DetailedLine, Product } from './types'
+import { resolveLines } from '@/domain/pricing'
+import type { BagLine, Category, Coupon, DetailedLine, Product } from '@/domain/types'
 
 export const NOW = new Date(2026, 11, 19, 16, 5)
 

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { makeProduct } from '@/domain/fixtures'
+import { makeProduct } from '@/test/fixtures'
 import { selectCount, useBag } from './bag'
 
 const KEY = 'kessler.bag.v1'

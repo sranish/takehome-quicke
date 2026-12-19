@@ -1,4 +1,3 @@
-import { useId } from 'react'
 import { isExpired } from '@/domain/coupons'
 import { formatDayMonth } from '@/domain/delivery'
 import { formatINR } from '@/domain/money'
@@ -9,20 +8,29 @@ import { Icon } from '@/components/ui/Icon'
 import { CopyCodeButton } from './CopyCodeButton'
 import './ticket.css'
 
+export function ticketTitleId(code: string): string {
+  return `coupon-${code}-title`
+}
+
+export function ticketActionId(code: string): string {
+  return `coupon-${code}-action`
+}
+
 type CouponTicketProps = {
   ranked: RankedCoupon
+  now: Date
   best: boolean
   applied: boolean
   onApply: () => void
   onRemove: () => void
 }
 
-export function CouponTicket({ ranked, best, applied, onApply, onRemove }: CouponTicketProps) {
+export function CouponTicket({ ranked, now, best, applied, onApply, onRemove }: CouponTicketProps) {
   const { coupon, evaluation } = ranked
-  const titleId = useId()
+  const titleId = ticketTitleId(coupon.code)
   const available = evaluation.status === 'available'
   const expiry = formatDayMonth(new Date(coupon.expiresAt))
-  const expired = isExpired(coupon, new Date())
+  const expired = isExpired(coupon, now)
   const faceValue = coupon.kind === 'flat' ? formatINR(coupon.value) : `${coupon.value}%`
 
   return (
@@ -47,6 +55,7 @@ export function CouponTicket({ ranked, best, applied, onApply, onRemove }: Coupo
 
         <h3
           id={titleId}
+          tabIndex={-1}
           className={cx('text-[17px] leading-snug font-semibold', best && 'md:text-[22px]')}
         >
           {coupon.title}
@@ -92,6 +101,7 @@ export function CouponTicket({ ranked, best, applied, onApply, onRemove }: Coupo
           )}
           {evaluation.status === 'available' && !applied && (
             <Button
+              id={ticketActionId(coupon.code)}
               variant={best ? 'primary' : 'ghost'}
               onClick={onApply}
               aria-label={`Apply ${coupon.code}, saves ${formatINR(evaluation.discount)}`}

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { savedAddresses } from '@/data/addresses'
-import { makeCoupon, makeLines, NOW } from '@/domain/fixtures'
+import { makeCoupon, makeLines, NOW } from '@/test/fixtures'
 import { getDeliverySlots } from './delivery'
-import { buildOrder, createOrderId } from './order'
+import { buildOrder, createOrderId, isOrder } from './order'
 import { computeTotals } from './pricing'
 
 describe('createOrderId', () => {
@@ -44,5 +44,23 @@ describe('buildOrder', () => {
   it('records no coupon when the attached one contributed nothing', () => {
     const order = buildOrder({ ...base, totals: computeTotals(lines, null, NOW) })
     expect(order.couponCode).toBeNull()
+  })
+
+  it('passes its own shape check, also after a trip through JSON', () => {
+    const order = buildOrder({ ...base, totals: computeTotals(lines, coupon, NOW) })
+    expect(isOrder(order)).toBe(true)
+    expect(isOrder(JSON.parse(JSON.stringify(order)))).toBe(true)
+  })
+
+  it('fails the shape check when any part is missing or wrong', () => {
+    const order = buildOrder({ ...base, totals: computeTotals(lines, coupon, NOW) })
+    expect(isOrder(null)).toBe(false)
+    expect(isOrder('KSL-ABC123')).toBe(false)
+    expect(isOrder({})).toBe(false)
+    expect(isOrder({ id: order.id })).toBe(false)
+    expect(isOrder({ ...order, totals: { payable: 100 } })).toBe(false)
+    expect(isOrder({ ...order, lines: [{ name: 'Lot' }] })).toBe(false)
+    expect(isOrder({ ...order, address: { id: 'a' } })).toBe(false)
+    expect(isOrder({ ...order, slot: { kind: 'teleport' } })).toBe(false)
   })
 })

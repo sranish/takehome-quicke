@@ -14,5 +14,13 @@ const sizes = {
 }
 
 export function LineThumb({ src, alt = '', size = 'sm', className }: LineThumbProps) {
-  return <Plate src={src} alt={alt} className={cx('shrink-0', sizes[size], className)} />
+  return (
+    <Plate
+      src={src}
+      alt={alt}
+      eager
+      reveal={false}
+      className={cx('shrink-0', sizes[size], className)}
+    />
+  )
 }

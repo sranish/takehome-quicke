@@ -43,7 +43,7 @@ export function RadioCard({
     <div className="relative -mt-px border border-line first-of-type:mt-0 has-checked:bg-panel has-checked:shadow-[inset_0_0_0_1px_var(--color-ink)] has-focus-visible:z-10 has-focus-visible:focus-ring">
       <label
         className={cx(
-          'flex min-h-14 items-start gap-3 p-4',
+          'relative flex min-h-14 items-start gap-3 p-4',
           disabled ? 'cursor-not-allowed' : 'cursor-pointer',
         )}
       >
@@ -54,18 +54,19 @@ export function RadioCard({
           checked={checked}
           disabled={disabled}
           onChange={() => onChange(value)}
-          className="peer sr-only"
+          className={cx(
+            'peer absolute inset-0 size-full opacity-0',
+            disabled ? 'cursor-not-allowed' : 'cursor-pointer',
+          )}
         />
         <span
           aria-hidden="true"
-          className="mt-0.5 grid size-5 shrink-0 place-items-center border border-line bg-ground after:hidden after:size-2.5 after:bg-kapton after:outline after:outline-1 after:outline-ink peer-checked:after:block peer-disabled:border-line-soft peer-disabled:bg-well"
+          className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-line bg-ground after:hidden after:size-2.5 after:rounded-full after:bg-kapton after:outline after:outline-1 after:outline-ink peer-checked:after:block peer-disabled:border-line-soft peer-disabled:bg-well"
         />
-        <span className={cx('min-w-0 flex-1', disabled && 'text-ink-3')}>
-          <span className="block font-semibold">{title}</span>
+        <span className="min-w-0 flex-1">
+          <span className={cx('block font-semibold', disabled && 'text-ink-3')}>{title}</span>
           {description && (
-            <span className={cx('mt-0.5 block text-[14px]', !disabled && 'text-ink-2')}>
-              {description}
-            </span>
+            <span className="mt-0.5 block text-[14px] text-ink-2">{description}</span>
           )}
         </span>
         {trailing && <span className="shrink-0">{trailing}</span>}

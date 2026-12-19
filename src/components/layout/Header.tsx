@@ -2,21 +2,20 @@ import { Link, useLocation } from 'react-router'
 import { Icon } from '@/components/ui/Icon'
 import { IconLink } from '@/components/ui/IconButton'
 import { VisuallyHidden } from '@/components/ui/VisuallyHidden'
+import { plural } from '@/domain/plural'
 import { selectCount, useBag } from '@/store/bag'
 import { useWishlist } from '@/store/wishlist'
 
 function isCheckoutRoute(pathname: string) {
-  return pathname === '/checkout' || pathname.startsWith('/order/')
+  return pathname === '/checkout'
 }
 
 function bagLabel(count: number) {
-  if (count === 0) return 'Bag, empty'
-  return count === 1 ? 'Bag, 1 item' : `Bag, ${count} items`
+  return count === 0 ? 'Bag, empty' : `Bag, ${plural(count, 'item')}`
 }
 
 function savedLabel(count: number) {
-  if (count === 0) return 'Saved lots, none'
-  return count === 1 ? 'Saved lots, 1' : `Saved lots, ${count}`
+  return count === 0 ? 'Saved lots, none' : `Saved lots, ${count}`
 }
 
 function Wordmark() {

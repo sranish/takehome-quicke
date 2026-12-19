@@ -106,15 +106,15 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
-        className="grid h-9 shrink-0 cursor-grab touch-none place-items-center active:cursor-grabbing"
+        className="grid h-9 shrink-0 cursor-grab touch-none place-items-center active:cursor-grabbing md:hidden"
       >
         <span aria-hidden="true" className="h-1 w-12 bg-ink" />
       </div>
-      <div className="flex shrink-0 items-center justify-between gap-4 border-b border-line pb-2 pl-4 pr-1.5 sm:pl-6">
+      <div className="flex shrink-0 items-center justify-between gap-4 border-b border-line pb-2 pl-4 pr-1.5 sm:pl-6 md:pt-3">
         <h2 id={titleId} className="display text-[30px]">
           {title}
         </h2>
-        <IconButton icon="close" aria-label="Close" onClick={onClose} />
+        <IconButton icon="close" aria-label="Close" onClick={() => dialogRef.current?.close()} />
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">{children}</div>
     </dialog>

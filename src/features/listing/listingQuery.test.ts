@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { makeProduct } from '@/domain/fixtures'
+import { makeProduct } from '@/test/fixtures'
 import type { Product } from '@/domain/types'
 import {
   countByCategory,
@@ -150,6 +150,23 @@ describe('filterLots', () => {
     ])
     expect(ids(filterLots(lots, { ...defaultQuery, search: 'PATCH' }, []))).toEqual(['002'])
     expect(ids(filterLots(lots, { ...defaultQuery, search: 'lot 003' }, []))).toEqual(['003'])
+  })
+
+  it('matches every search word, in any order and across fields', () => {
+    const product = lot('007', { name: 'Field press', brand: 'Kessler Works' })
+    const others = [lot('008', { name: 'Field kettle', brand: 'Kessler Works' })]
+    const find = (search: string) =>
+      ids(filterLots([product, ...others], { ...defaultQuery, search }, []))
+
+    expect(find('press field')).toEqual(['007'])
+    expect(find('works   press')).toEqual(['007'])
+    expect(find('007 press')).toEqual(['007'])
+    expect(find('field')).toEqual(['007', '008'])
+    expect(find('press kettle')).toEqual([])
+  })
+
+  it('finds a lot number typed without the space', () => {
+    expect(ids(filterLots(lots, { ...defaultQuery, search: 'lot003' }, []))).toEqual(['003'])
   })
 
   it('combines filters', () => {

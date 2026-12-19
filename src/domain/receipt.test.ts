@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { savedAddresses } from '@/data/addresses'
-import { makeCoupon, makeLines, NOW } from '@/domain/fixtures'
+import { makeCoupon, makeLines, NOW } from '@/test/fixtures'
 import { getDeliverySlots } from './delivery'
 import { buildOrder } from './order'
 import { computeTotals } from './pricing'

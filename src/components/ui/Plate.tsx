@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { cx } from './cx'
 import { VisuallyHidden } from './VisuallyHidden'
 
@@ -9,6 +9,7 @@ type PlateProps = {
   label?: ReactNode
   ratio?: string
   eager?: boolean
+  reveal?: boolean
   className?: string
 }
 
@@ -19,9 +20,16 @@ export function Plate({
   label,
   ratio = '4 / 5',
   eager = false,
+  reveal = true,
   className,
 }: PlateProps) {
-  const [status, setStatus] = useState<'loading' | 'loaded' | 'failed'>('loading')
+  const image = useRef<HTMLImageElement>(null)
+  const [status, setStatus] = useState<'loading' | 'loaded' | 'cached' | 'failed'>('loading')
+  const shown = status === 'loaded' || status === 'cached'
+
+  useLayoutEffect(() => {
+    if (image.current?.complete && image.current.naturalWidth > 0) setStatus('cached')
+  }, [])
 
   return (
     <div
@@ -35,10 +43,11 @@ export function Plate({
         </span>
       ) : (
         <img
+          ref={image}
           src={src}
           alt={alt}
           loading={eager ? 'eager' : 'lazy'}
-          onLoad={() => setStatus('loaded')}
+          onLoad={() => setStatus((current) => (current === 'cached' ? current : 'loaded'))}
           onError={() => setStatus('failed')}
           className={cx(
             'absolute inset-0 transition-opacity duration-240 ease-out',
@@ -47,7 +56,7 @@ export function Plate({
           )}
         />
       )}
-      {hoverSrc && status === 'loaded' && (
+      {hoverSrc && shown && (
         <img
           src={hoverSrc}
           alt=""
@@ -55,7 +64,7 @@ export function Plate({
           className="absolute inset-0 opacity-0 transition-opacity duration-240 ease-out pointer-fine:group-hover/plate:opacity-100 pointer-fine:in-focus-visible:opacity-100"
         />
       )}
-      {status !== 'failed' && (
+      {(status === 'loading' || (status === 'loaded' && reveal)) && (
         <span
           aria-hidden="true"
           className={cx(

@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { NOW } from '@/domain/fixtures'
+import { NOW } from '@/test/fixtures'
 import {
   detectNetwork,
   digitsOnly,
   formatCardNumber,
   formatExpiry,
   isCodAllowed,
+  isPaymentMethodType,
   luhn,
   paymentMethodLabel,
   validateCardName,
@@ -141,6 +142,12 @@ describe('validateCardNumber', () => {
     )
   })
 
+  it('rejects one digit repeated, which passes Luhn when it is all zeros', () => {
+    expect(validateCardNumber('0000 0000 0000 0000')).toBe(
+      'That card number does not check out. Look for a mistyped digit.',
+    )
+  })
+
   it('rejects a number that fails the Luhn check', () => {
     expect(validateCardNumber('4242 4242 4242 4241')).toBe(
       'That card number does not check out. Look for a mistyped digit.',
@@ -155,6 +162,22 @@ describe('expiry', () => {
     expect(formatExpiry('122')).toBe('12/2')
     expect(formatExpiry('1228')).toBe('12/28')
     expect(formatExpiry('12/289')).toBe('12/28')
+  })
+
+  it('pads a one digit month when a slash follows it', () => {
+    expect(formatExpiry('1/27')).toBe('01/27')
+    expect(formatExpiry('1/')).toBe('01')
+  })
+
+  it('shortens a four digit year, pasted or typed one character at a time', () => {
+    const typeInto = (text: string) =>
+      [...text].reduce((value, character) => formatExpiry(value + character), '')
+
+    expect(formatExpiry('12/2027')).toBe('12/27')
+    expect(formatExpiry('12/202')).toBe('12/202')
+    expect(typeInto('12/2027')).toBe('12/27')
+    expect(typeInto('1/27')).toBe('01/27')
+    expect(typeInto('1227')).toBe('12/27')
   })
 
   it('pads a month that can only be a single digit', () => {
@@ -195,6 +218,14 @@ describe('cvv and name', () => {
   it('requires a name', () => {
     expect(validateCardName('Ira Venkataraman')).toBeNull()
     expect(validateCardName('   ')).toBe('Enter the name printed on the card.')
+  })
+})
+
+describe('isPaymentMethodType', () => {
+  it('knows the four methods and nothing else', () => {
+    expect(['upi', 'card', 'netbanking', 'cod'].every(isPaymentMethodType)).toBe(true)
+    expect(isPaymentMethodType('bitcoin')).toBe(false)
+    expect(isPaymentMethodType(null)).toBe(false)
   })
 })
 

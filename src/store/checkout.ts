@@ -1,7 +1,9 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { savedAddresses } from '@/data/addresses'
+import { isAddress } from '@/domain/address'
 import { EXPRESS_SLOT_ID } from '@/domain/delivery'
+import { isPaymentMethodType } from '@/domain/payment'
 import type { Address, NewAddress, PaymentMethodType } from '@/domain/types'
 
 type CheckoutState = {
@@ -13,6 +15,11 @@ type CheckoutState = {
   selectAddress: (id: string) => void
   setSlot: (id: string) => void
   setLastMethod: (method: PaymentMethodType) => void
+}
+
+function sanitiseAddresses(value: unknown): Address[] {
+  const valid = Array.isArray(value) ? value.filter(isAddress) : []
+  return valid.length > 0 ? valid : savedAddresses
 }
 
 export const useCheckout = create<CheckoutState>()(
@@ -40,6 +47,17 @@ export const useCheckout = create<CheckoutState>()(
         selectedAddressId: state.selectedAddressId,
         lastMethod: state.lastMethod,
       }),
+      merge: (persisted, current) => {
+        const saved = (persisted ?? {}) as Record<string, unknown>
+        const addresses = sanitiseAddresses(saved.addresses)
+        const selected = addresses.find((address) => address.id === saved.selectedAddressId)
+        return {
+          ...current,
+          addresses,
+          selectedAddressId: (selected ?? addresses[0]).id,
+          lastMethod: isPaymentMethodType(saved.lastMethod) ? saved.lastMethod : null,
+        }
+      },
     },
   ),
 )

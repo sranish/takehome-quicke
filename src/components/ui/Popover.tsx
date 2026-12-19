@@ -20,6 +20,8 @@ type PopoverProps = {
 
 const GAP = 8
 const MARGIN = 8
+const TAB_STOPS =
+  'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'
 
 export function Popover({ open, ...panel }: PopoverProps) {
   if (!open) return null
@@ -82,8 +84,30 @@ function PopoverPanel({
       if (!isInside(event.target)) onClose()
     }
 
+    function keepTabInside(event: KeyboardEvent, panel: HTMLDivElement) {
+      const stops = [...panel.querySelectorAll<HTMLElement>(TAB_STOPS)]
+      const first = stops.at(0)
+      const last = stops.at(-1)
+      const active = document.activeElement
+      if (!first || !last) {
+        event.preventDefault()
+      } else if (event.shiftKey && (active === first || active === panel)) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') onClose()
+      const panel = panelRef.current
+      if (event.key === 'Escape') {
+        onClose()
+        anchorRef.current?.focus({ preventScroll: true })
+      } else if (event.key === 'Tab' && panel?.contains(document.activeElement)) {
+        keepTabInside(event, panel)
+      }
     }
 
     document.addEventListener('pointerdown', handlePointerDown)

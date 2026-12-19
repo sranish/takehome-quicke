@@ -104,21 +104,26 @@ export function isInStock(product: Product): boolean {
   return product.variants.some((variant) => variant.inStock)
 }
 
+function searchText(product: Product): string {
+  const lotWithoutSpaces = product.lot.replace(/\s+/g, '')
+  return `${product.lot} ${lotWithoutSpaces} ${product.name} ${product.brand}`.toLowerCase()
+}
+
 export function filterLots(
   products: Product[],
   query: ListingQuery,
   savedIds: string[],
 ): Product[] {
   const band = priceBands.find((candidate) => candidate.id === query.price) ?? priceBands[0]
-  const needle = query.search.trim().toLowerCase()
+  const tokens = query.search.toLowerCase().split(/\s+/).filter(Boolean)
 
   return products.filter((product) => {
     if (query.category !== 'all' && product.category !== query.category) return false
     if (product.price < band.min || product.price > band.max) return false
     if (query.inStockOnly && !isInStock(product)) return false
     if (query.savedOnly && !savedIds.includes(product.id)) return false
-    if (needle === '') return true
-    return `${product.lot} ${product.name} ${product.brand}`.toLowerCase().includes(needle)
+    const haystack = searchText(product)
+    return tokens.every((token) => haystack.includes(token))
   })
 }
 

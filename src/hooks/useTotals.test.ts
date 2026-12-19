@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { makeProduct } from '@/domain/fixtures'
+import { makeProduct } from '@/test/fixtures'
 import { useBag } from '@/store/bag'
 import { useTotals } from './useTotals'
 

@@ -18,6 +18,7 @@ type ToastState = ToastInput & {
 }
 
 const DURATION = 5000
+const ACTION_DURATION = 10000
 
 const useToast = create<{ current: ToastState | null }>(() => ({ current: null }))
 
@@ -50,6 +51,7 @@ export function Toaster() {
 function ToastCard({ toast }: { toast: ToastState }) {
   const [held, setHeld] = useState(false)
   const [tabHidden, setTabHidden] = useState(document.hidden)
+  const hasAction = toast.action !== undefined
 
   useEffect(() => {
     const update = () => setTabHidden(document.hidden)
@@ -59,9 +61,9 @@ function ToastCard({ toast }: { toast: ToastState }) {
 
   useEffect(() => {
     if (!toast.open || held || tabHidden) return
-    const timer = window.setTimeout(dismiss, DURATION)
+    const timer = window.setTimeout(dismiss, hasAction ? ACTION_DURATION : DURATION)
     return () => window.clearTimeout(timer)
-  }, [toast.open, held, tabHidden])
+  }, [toast.open, hasAction, held, tabHidden])
 
   function runAction() {
     toast.action?.onAction()
@@ -80,7 +82,9 @@ function ToastCard({ toast }: { toast: ToastState }) {
         toast.open ? 'pointer-events-auto' : 'translate-y-full opacity-0',
       )}
     >
-      <p className="self-center px-4 py-3 text-[14px] leading-snug">{toast.message}</p>
+      <p className="min-w-0 self-center px-4 py-3 text-[14px] leading-snug break-words">
+        {toast.message}
+      </p>
       {toast.action && (
         <button
           type="button"

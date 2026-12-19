@@ -58,6 +58,10 @@ function LiveManifest({ compact, headingId }: LiveManifestProps) {
   const pausedReason = couponState?.status === 'unavailable' ? couponState.reason : null
   const savings =
     totals.totalSavings > 0 ? ` You save ${formatINR(totals.totalSavings)} on this order.` : ''
+  const delivery =
+    totals.freeDeliveryGap === 0
+      ? ' Delivery free.'
+      : ` Add ${formatINR(totals.freeDeliveryGap)} more for free delivery.`
 
   return (
     <>
@@ -71,6 +75,7 @@ function LiveManifest({ compact, headingId }: LiveManifestProps) {
       />
       <p aria-live="polite" aria-atomic="true" className="sr-only">
         Amount payable {formatINR(totals.payable)}.{savings}
+        {delivery}
       </p>
     </>
   )
@@ -121,6 +126,7 @@ function Breakdown({
                   <VisuallyHidden>Usually </VisuallyHidden>
                   {formatINR(DELIVERY_FEE)}
                 </s>
+                <VisuallyHidden>, now </VisuallyHidden>
                 Free
               </>
             }
