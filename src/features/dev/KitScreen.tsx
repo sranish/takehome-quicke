@@ -1,5 +1,8 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { formatINR } from '@/domain/money'
+import { FreeDeliveryMeter } from '@/components/order/FreeDeliveryMeter'
+import { LineThumb } from '@/components/order/LineThumb'
+import { PriceManifest } from '@/components/order/PriceManifest'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Chip } from '@/components/ui/Chip'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -19,6 +22,7 @@ import { Spinner } from '@/components/ui/Spinner'
 import { Stepper } from '@/components/ui/Stepper'
 import { toast } from '@/components/ui/Toast'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
+import { useTotals } from '@/hooks/useTotals'
 
 const icons: IconName[] = [
   'bag',
@@ -65,6 +69,7 @@ export default function KitScreen() {
   const [popoverOpen, setPopoverOpen] = useState(false)
   const popoverTrigger = useRef<HTMLButtonElement>(null)
   const wide = useMediaQuery('(width >= 900px)')
+  const { lines, totals, coupon } = useTotals()
 
   return (
     <div className="mx-auto max-w-content px-4 pb-24 pt-8 sm:px-6">
@@ -307,6 +312,52 @@ export default function KitScreen() {
         <Rule />
         <p className="py-3 text-[14px] text-ink-2">Ink rule above, soft rule below.</p>
         <Rule soft />
+      </Block>
+
+      <Block index="13" title="Order parts">
+        {lines.length === 0 ? (
+          <p className="text-[14px] text-ink-2">Add a lot to the bag to see the order parts.</p>
+        ) : (
+          <div className="grid gap-x-12 gap-y-10 md:grid-cols-[1.3fr_1fr]">
+            <div>
+              <ul className="flex flex-col gap-4">
+                {lines.map(({ line, product, variant }, index) => (
+                  <li key={product.id + line.variantId} className="flex items-start gap-4">
+                    <LineThumb src={product.images[0]} size={index === 0 ? 'md' : 'sm'} />
+                    <div>
+                      <p className="label-mono text-ink-2">{product.lot}</p>
+                      <p className="font-medium">{product.name}</p>
+                      <p className="text-[14px] text-ink-2">
+                        {variant.label}, {line.qty} in the hold
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <FreeDeliveryMeter className="mt-8 max-w-[420px]" />
+            </div>
+            <div className="flex flex-col gap-10">
+              <section>
+                <SectionLabel index="A" as="h3" className="mb-5">
+                  <span id="kit-manifest">Manifest, live bag</span>
+                </SectionLabel>
+                <PriceManifest headingId="kit-manifest" />
+              </section>
+              <section className="max-w-[300px]">
+                <SectionLabel index="B" as="h3" className="mb-5">
+                  Compact, placed order
+                </SectionLabel>
+                <PriceManifest
+                  compact
+                  snapshot={{
+                    totals,
+                    couponCode: coupon && totals.couponDiscount > 0 ? coupon.code : null,
+                  }}
+                />
+              </section>
+            </div>
+          </div>
+        )}
       </Block>
 
       <Sheet open={sheetOpen} onClose={() => setSheetOpen(false)} title="Change size">
