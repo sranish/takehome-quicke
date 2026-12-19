@@ -1,0 +1,24 @@
+import type { ReactNode } from 'react'
+
+type PageTitleProps = {
+  index: string
+  label: string
+  title: string
+  meta?: ReactNode
+}
+
+export default function PageTitle({ index, label, title, meta }: PageTitleProps) {
+  return (
+    <div className="border-b border-line pt-8 pb-4 md:pt-12">
+      <p className="label-mono font-medium">
+        {index} / {label}
+      </p>
+      <div className="mt-3 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <h1 tabIndex={-1} className="display text-[clamp(52px,10vw,120px)] font-black">
+          <span className="slant">{title}</span>
+        </h1>
+        {meta && <div className="label-mono min-w-0 pb-1 text-right md:pb-2">{meta}</div>}
+      </div>
+    </div>
+  )
+}
