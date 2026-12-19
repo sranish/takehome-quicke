@@ -2,7 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { Navigate, useNavigate } from 'react-router'
 import PageTitle from '@/components/layout/PageTitle'
-import { Button } from '@/components/ui/Button'
+import { SPLIT_COLUMNS } from '@/components/layout/splitColumns'
+import { CatalogueError } from '@/components/ui/CatalogueError'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { toast } from '@/components/ui/Toast'
 import { VisuallyHidden } from '@/components/ui/VisuallyHidden'
@@ -65,8 +66,8 @@ export default function CheckoutScreen() {
     return (
       <Frame>
         <VisuallyHidden>Loading checkout</VisuallyHidden>
-        <div className="md:grid md:grid-cols-[minmax(0,62fr)_minmax(0,38fr)]">
-          <div className="flex max-w-[680px] flex-col gap-4 pt-10 md:pr-10">
+        <div className={SPLIT_COLUMNS}>
+          <div className="flex flex-col md:max-w-[680px] gap-4 pt-10 md:pr-10">
             <Skeleton className="h-3 w-40" />
             <Skeleton className="h-24" />
             <Skeleton className="mt-8 h-3 w-40" />
@@ -88,13 +89,10 @@ export default function CheckoutScreen() {
   if (status === 'error') {
     return (
       <Frame>
-        <h2 className="display mt-8 text-[clamp(28px,5vw,40px)]">The catalogue did not load.</h2>
-        <p className="mt-3 max-w-[44ch] text-ink-2">
-          The bag is still saved on this device. Nothing has been charged.
-        </p>
-        <Button variant="ink" className="mt-6" onClick={retry}>
-          Try again
-        </Button>
+        <CatalogueError
+          body="The bag is still saved on this device. Nothing has been charged."
+          onRetry={retry}
+        />
       </Frame>
     )
   }

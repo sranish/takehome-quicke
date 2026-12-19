@@ -25,6 +25,12 @@ export const emptyAddress: NewAddress = {
   tag: 'Home',
 }
 
+export function normalisePhone(value: string): string {
+  const digits = value.replace(/\D/g, '')
+  if (digits.length <= 10) return digits
+  return digits.replace(/^(91|0)/, '').slice(0, 10)
+}
+
 function phoneError(phone: string): string | undefined {
   if (phone === '') return 'Enter a mobile number.'
   if (!/^\d{10}$/.test(phone)) return 'A mobile number has 10 digits.'

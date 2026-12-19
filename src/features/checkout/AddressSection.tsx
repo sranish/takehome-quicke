@@ -2,18 +2,11 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { RadioCard, RadioGroup } from '@/components/ui/RadioCard'
 import { Sheet } from '@/components/ui/Sheet'
-import { formatPhone } from '@/domain/address'
+import { toast } from '@/components/ui/Toast'
+import { cityLine, formatPhone, streetLine } from '@/domain/address'
 import type { Address, NewAddress } from '@/domain/types'
 import { useCheckout } from '@/store/checkout'
 import { AddressForm } from './AddressForm'
-
-function streetLine(address: Address): string {
-  return `${address.line1}, ${address.line2}`
-}
-
-function cityLine(address: Address): string {
-  return `${address.city}, ${address.state} ${address.pincode}`
-}
 
 export function useSelectedAddress(): Address {
   const addresses = useCheckout((state) => state.addresses)
@@ -44,12 +37,13 @@ export function AddressSection() {
   function handleSave(address: NewAddress) {
     addAddress(address)
     setOpen(false)
+    toast({ message: `Address saved. Delivering to ${address.name}, ${address.city}.` })
   }
 
   return (
     <>
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-        <address className="not-italic">
+        <address className="min-w-0 break-words not-italic">
           <p className="label-mono text-ink-2">{selected.tag}</p>
           <p className="mt-2 text-[17px] font-semibold">{selected.name}</p>
           <p className="mt-1 text-ink-2">
@@ -76,7 +70,7 @@ export function AddressSection() {
       >
         {view === 'list' ? (
           <>
-            <RadioGroup legend="Saved addresses">
+            <RadioGroup legend="Saved addresses" className="min-w-0 break-words">
               {addresses.map((address) => (
                 <RadioCard
                   key={address.id}

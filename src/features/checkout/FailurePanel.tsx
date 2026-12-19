@@ -27,7 +27,7 @@ export function FailurePanel({ reason, onRetry, onChangeMethod }: FailurePanelPr
         Payment failed
       </h2>
       <p className="mt-3 max-w-[62ch] font-medium">{reason}</p>
-      <p className="mt-1 text-[14px] text-ink-2">The bag and the details below are untouched.</p>
+      <p className="mt-1 text-[14px] text-ink-2">The bag and the details below are kept.</p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Button variant="ink" onClick={onRetry}>
           Try again

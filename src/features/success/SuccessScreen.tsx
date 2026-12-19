@@ -1,14 +1,16 @@
 import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { useParams } from 'react-router'
+import NotFound from '@/components/layout/NotFound'
 import PageTitle from '@/components/layout/PageTitle'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { toast } from '@/components/ui/Toast'
-import { formatPhone } from '@/domain/address'
+import { cityLine, formatPhone, streetLine } from '@/domain/address'
 import { formatINR } from '@/domain/money'
 import { isCashOnDelivery, landingWindow, receiptFileName } from '@/domain/receipt'
 import type { Order } from '@/domain/types'
+import { useHeightVariable } from '@/hooks/useHeightVariable'
 import { useOrders } from '@/store/orders'
 import { Receipt } from './Receipt'
 import { downloadReceipt, shareOrder } from './receiptActions'
@@ -19,28 +21,16 @@ export default function SuccessScreen() {
     Object.hasOwn(state.orders, orderId) ? state.orders[orderId] : null,
   )
 
-  if (!order) return <UnknownOrder orderId={orderId} />
-  return <PlacedOrder order={order} />
-}
-
-function UnknownOrder({ orderId }: { orderId: string }) {
-  return (
-    <div className="mx-auto max-w-content px-4 pb-16 sm:px-6">
-      <PageTitle
-        index="404"
-        label="Off the manifest"
+  if (!order) {
+    return (
+      <NotFound
         title="No such order"
-        meta={<span className="block max-w-[32ch] truncate">{orderId}</span>}
+        body="No order with that number. Orders are filed in the browser that placed them, so one placed elsewhere will not turn up here."
+        meta={orderId}
       />
-      <p className="mt-6 max-w-[44ch] text-ink-2">
-        No order with that number. Orders are filed in the browser that placed them, so one placed
-        elsewhere will not turn up here.
-      </p>
-      <ButtonLink to="/" className="mt-8">
-        Back to the catalogue
-      </ButtonLink>
-    </div>
-  )
+    )
+  }
+  return <PlacedOrder order={order} />
 }
 
 function handleDownload(order: Order) {
@@ -59,18 +49,14 @@ async function handleShare(order: Order) {
 }
 
 function PlacedOrder({ order }: { order: Order }) {
-  const navigate = useNavigate()
+  const bar = useHeightVariable<HTMLDivElement>('--toast-offset')
   const [now] = useState(() => new Date())
   const amount = formatINR(order.totals.payable)
   const landing = landingWindow(order, now)
   const { address } = order
 
-  function continueShopping() {
-    navigate('/')
-  }
-
   return (
-    <div className="mx-auto max-w-content overflow-x-clip px-4 pb-28 sm:px-6 md:pb-20">
+    <div className="mx-auto max-w-content overflow-x-clip px-4 pb-44 sm:px-6 md:pb-20">
       <PageTitle
         index="05"
         label="Confirmed"
@@ -104,10 +90,9 @@ function PlacedOrder({ order }: { order: Order }) {
                 <span className="label-mono font-normal text-ink-2">{address.tag}</span>
               </p>
               <p className="mt-1 text-ink-2">
-                {address.line1}
-                {address.line2 && `, ${address.line2}`}
+                {streetLine(address)}
                 <br />
-                {address.city}, {address.state} {address.pincode}
+                {cityLine(address)}
               </p>
               <p className="mt-2 text-[14px] text-ink-2 tabular-nums">
                 {formatPhone(address.phone)}
@@ -117,10 +102,10 @@ function PlacedOrder({ order }: { order: Order }) {
 
           <div className="flex flex-col gap-3">
             <div className="hidden md:block">
-              <Button size="lg" className="w-full" onClick={continueShopping}>
+              <ButtonLink to="/" size="lg" className="w-full">
                 Continue shopping
                 <Icon name="arrow-right" size={24} />
-              </Button>
+              </ButtonLink>
             </div>
             <div className="flex flex-wrap gap-3">
               <Button
@@ -142,11 +127,14 @@ function PlacedOrder({ order }: { order: Order }) {
         </div>
       </div>
 
-      <div className="receipt-bar fixed inset-x-0 bottom-(--footer-h) z-30 border-t border-line bg-ground px-4 py-2 md:hidden">
-        <Button className="w-full" onClick={continueShopping}>
+      <div
+        ref={bar}
+        className="fixed inset-x-0 bottom-(--footer-h) z-30 border-t border-line bg-ground px-4 py-2 md:hidden"
+      >
+        <ButtonLink to="/" className="w-full">
           Continue shopping
           <Icon name="arrow-right" />
-        </Button>
+        </ButtonLink>
       </div>
     </div>
   )

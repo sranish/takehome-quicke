@@ -137,7 +137,7 @@ export function Receipt({ order }: { order: Order }) {
         </div>
       </div>
       <div aria-hidden="true" className="receipt-tear" />
-      <Stamp title={cash ? 'Order placed' : 'Paid'} date={formatDayMonth(placedAt)} />
+      <Stamp title={cash ? 'Cash due' : 'Paid'} date={formatDayMonth(placedAt)} />
     </article>
   )
 }

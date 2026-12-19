@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { Link } from 'react-router'
 import { pay } from '@/api/payments'
 import PageTitle from '@/components/layout/PageTitle'
+import { SPLIT_COLUMNS } from '@/components/layout/splitColumns'
 import { PriceManifest } from '@/components/order/PriceManifest'
 import { Button } from '@/components/ui/Button'
 import { cx } from '@/components/ui/cx'
@@ -12,7 +13,9 @@ import { formatINR } from '@/domain/money'
 import { buildOrder } from '@/domain/order'
 import { isCodAllowed } from '@/domain/payment'
 import type { DetailedLine, Order, PaymentMethodType, Totals } from '@/domain/types'
+import { useHeightVariable } from '@/hooks/useHeightVariable'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
+import { useBag } from '@/store/bag'
 import { useCheckout } from '@/store/checkout'
 import { AddressSection, useSelectedAddress } from './AddressSection'
 import { FailurePanel } from './FailurePanel'
@@ -23,7 +26,8 @@ import { SlotSection } from './SlotSection'
 
 const PAYMENT_FORM_ID = 'checkout-payment'
 const PAY_STATUS_ID = 'checkout-pay-status'
-const PAY_BAR_HEIGHT = '96px'
+const BAG_CHANGED =
+  'The bag changed while the payment was processing, so no order was placed. Check the total and pay again.'
 
 type CheckoutFlowProps = {
   lines: DetailedLine[]
@@ -46,15 +50,13 @@ function TrustLine({ className }: { className?: string }) {
 }
 
 function PayBar({ amount, children }: { amount: string; children: ReactNode }) {
-  useEffect(() => {
-    document.documentElement.style.setProperty('--toast-offset', PAY_BAR_HEIGHT)
-    return () => {
-      document.documentElement.style.removeProperty('--toast-offset')
-    }
-  }, [])
+  const bar = useHeightVariable<HTMLDivElement>('--toast-offset')
 
   return (
-    <div className="fixed inset-x-0 bottom-(--footer-h) z-30 border-t border-line bg-ground">
+    <div
+      ref={bar}
+      className="fixed inset-x-0 bottom-(--footer-h) z-30 border-t border-line bg-ground"
+    >
       <div className="mx-auto flex max-w-content flex-wrap items-center justify-between gap-x-4 px-4 py-3 sm:px-6">
         <p>
           <span className="label-mono block text-ink-2">Amount payable</span>
@@ -80,6 +82,7 @@ export function CheckoutFlow({ lines, totals, couponCode, onPaid }: CheckoutFlow
   const [processing, setProcessing] = useState(false)
   const [failure, setFailure] = useState<string | null>(null)
   const inFlight = useRef(false)
+  const mounted = useRef(false)
   const payButton = useRef<HTMLButtonElement>(null)
   const paymentSection = useRef<HTMLElement>(null)
 
@@ -88,6 +91,13 @@ export function CheckoutFlow({ lines, totals, couponCode, onPaid }: CheckoutFlow
   const payment = readPayment(method, draft, now)
   const amount = formatINR(totals.payable)
   const summaryLabel = `Order summary · ${lotsLabel(lines.length)}`
+
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
 
   function updateDraft(patch: Partial<PaymentDraft>) {
     setDraft((current) => ({ ...current, ...patch }))
@@ -99,12 +109,17 @@ export function CheckoutFlow({ lines, totals, couponCode, onPaid }: CheckoutFlow
     setFailure(null)
     setProcessing(true)
 
+    const bagAtPay = useBag.getState()
     const result = await pay(payment.request)
+    if (!mounted.current) return
 
-    if (!result.ok) {
+    const bagNow = useBag.getState()
+    const bagChanged = bagNow.lines !== bagAtPay.lines || bagNow.couponCode !== bagAtPay.couponCode
+
+    if (!result.ok || bagChanged) {
       inFlight.current = false
       setProcessing(false)
-      setFailure(result.reason)
+      setFailure(result.ok ? BAG_CHANGED : result.reason)
       return
     }
 
@@ -127,6 +142,10 @@ export function CheckoutFlow({ lines, totals, couponCode, onPaid }: CheckoutFlow
   }
 
   function retry() {
+    if (!payment.ready) {
+      changeMethod()
+      return
+    }
     payButton.current?.focus()
     void submitPayment()
   }
@@ -186,7 +205,14 @@ export function CheckoutFlow({ lines, totals, couponCode, onPaid }: CheckoutFlow
         label="Checkout"
         title="Settlement"
         meta={
-          <Link to="/bag" className="inline-flex min-h-11 items-center gap-2 font-medium">
+          <Link
+            to="/bag"
+            inert={processing}
+            className={cx(
+              'inline-flex min-h-11 items-center gap-2 font-medium',
+              processing && 'opacity-50',
+            )}
+          >
             <Icon name="arrow-left" size={14} />
             Back to bag
           </Link>
@@ -211,7 +237,7 @@ export function CheckoutFlow({ lines, totals, couponCode, onPaid }: CheckoutFlow
         </details>
       )}
 
-      <div className="md:grid md:grid-cols-[minmax(0,62fr)_minmax(0,38fr)]">
+      <div className={SPLIT_COLUMNS}>
         <div
           inert={processing}
           className={cx(
@@ -219,7 +245,7 @@ export function CheckoutFlow({ lines, totals, couponCode, onPaid }: CheckoutFlow
             processing && 'opacity-50',
           )}
         >
-          <div className="max-w-[680px]">
+          <div className="md:max-w-[680px]">
             <section className="pt-8">
               <SectionLabel index="01" className="mb-6">
                 Address
@@ -234,7 +260,7 @@ export function CheckoutFlow({ lines, totals, couponCode, onPaid }: CheckoutFlow
               <SlotSection slots={slots} selectedId={slot.id} onSelect={setSlot} />
             </section>
 
-            <section ref={paymentSection} className="scroll-mt-[calc(var(--header-h)+1rem)] pt-12">
+            <section ref={paymentSection} className="scroll-mt-4 pt-12">
               <SectionLabel index="03" className="mb-6">
                 Payment
               </SectionLabel>

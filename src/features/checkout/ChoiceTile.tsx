@@ -32,11 +32,11 @@ export function ChoiceTile({
         value={value}
         checked={checked}
         onChange={() => onChange(value)}
-        className="peer sr-only"
+        className="peer absolute inset-0 size-full cursor-pointer opacity-0"
       />
       <span
         aria-hidden="true"
-        className="mt-0.5 grid size-5 shrink-0 place-items-center border border-line bg-ground after:hidden after:size-2.5 after:bg-kapton after:outline after:outline-1 after:outline-ink peer-checked:after:block"
+        className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-line bg-ground after:hidden after:size-2.5 after:rounded-full after:bg-kapton after:outline after:outline-1 after:outline-ink peer-checked:after:block"
       />
       <span className="min-w-0 flex-1">
         <span className="block font-medium">{title}</span>

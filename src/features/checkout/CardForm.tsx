@@ -116,7 +116,7 @@ export function CardForm({ draft, onChange, now }: CardFormProps) {
             inputMode="numeric"
             autoComplete="cc-exp"
             placeholder="MM/YY"
-            maxLength={5}
+            maxLength={7}
             value={draft.cardExpiry}
             onChange={(event) =>
               onChange({ cardExpiry: reformatInput(event.target, formatExpiry) })

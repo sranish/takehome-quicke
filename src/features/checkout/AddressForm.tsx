@@ -8,6 +8,7 @@ import {
   ADDRESS_FIELDS,
   cleanAddress,
   emptyAddress,
+  normalisePhone,
   validateAddress,
   type AddressField,
 } from './addressForm'
@@ -54,6 +55,8 @@ export function AddressForm({ onSave, onCancel }: AddressFormProps) {
       <Field
         label="Full name"
         name="name"
+        aria-required="true"
+        maxLength={60}
         autoComplete="name"
         value={values.name}
         onChange={(event) => set({ name: event.target.value })}
@@ -64,12 +67,13 @@ export function AddressForm({ onSave, onCancel }: AddressFormProps) {
       <Field
         label="Mobile number"
         name="phone"
+        aria-required="true"
         type="tel"
         inputMode="numeric"
         autoComplete="tel-national"
         hint="10 digits. The courier calls this number."
         value={values.phone}
-        onChange={(event) => set({ phone: digitsOnly(event.target.value).slice(0, 10) })}
+        onChange={(event) => set({ phone: normalisePhone(event.target.value) })}
         onBlur={() => touch('phone')}
         error={errorFor('phone')}
         className="sm:col-span-2"
@@ -77,6 +81,8 @@ export function AddressForm({ onSave, onCancel }: AddressFormProps) {
       <Field
         label="Flat, house, building"
         name="line1"
+        aria-required="true"
+        maxLength={80}
         autoComplete="address-line1"
         value={values.line1}
         onChange={(event) => set({ line1: event.target.value })}
@@ -87,6 +93,8 @@ export function AddressForm({ onSave, onCancel }: AddressFormProps) {
       <Field
         label="Street and area"
         name="line2"
+        aria-required="true"
+        maxLength={80}
         autoComplete="address-line2"
         value={values.line2}
         onChange={(event) => set({ line2: event.target.value })}
@@ -97,6 +105,8 @@ export function AddressForm({ onSave, onCancel }: AddressFormProps) {
       <Field
         label="City"
         name="city"
+        aria-required="true"
+        maxLength={40}
         autoComplete="address-level2"
         value={values.city}
         onChange={(event) => set({ city: event.target.value })}
@@ -106,6 +116,7 @@ export function AddressForm({ onSave, onCancel }: AddressFormProps) {
       <Field
         label="Pincode"
         name="pincode"
+        aria-required="true"
         inputMode="numeric"
         autoComplete="postal-code"
         value={values.pincode}
@@ -116,6 +127,7 @@ export function AddressForm({ onSave, onCancel }: AddressFormProps) {
       <SelectField
         label="State"
         name="state"
+        aria-required="true"
         autoComplete="address-level1"
         value={values.state}
         onChange={(event) => set({ state: event.target.value })}

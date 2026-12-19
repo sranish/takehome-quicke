@@ -35,9 +35,3 @@
     clip-path: inset(0 0 0 0);
   }
 }
-
-@media (width < 900px) {
-  :root:has(.receipt-bar) {
-    --toast-offset: 61px;
-  }
-}
