@@ -1,0 +1,85 @@
+.ticket {
+  --stub: 116px;
+  --notch: 7px;
+  --edge: var(--color-ink);
+  --tear: calc(100% - var(--stub) - 1px);
+
+  position: relative;
+  display: flex;
+  height: 100%;
+  border: 1px solid var(--edge);
+  background: var(--color-panel);
+  mask-image:
+    radial-gradient(circle var(--notch) at var(--tear) 0, transparent 96%, #000),
+    radial-gradient(circle var(--notch) at var(--tear) 100%, transparent 96%, #000);
+  mask-composite: intersect;
+}
+
+.ticket-inert {
+  --edge: var(--color-ink-3);
+
+  background: var(--color-well);
+}
+
+.ticket-stub {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: var(--stub);
+  border-left: 1px dashed var(--edge);
+}
+
+.ticket-notch {
+  position: absolute;
+  right: calc(var(--stub) - var(--notch) - 1px);
+  width: calc(var(--notch) * 2 + 2px);
+  height: calc(var(--notch) * 2 + 2px);
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ticket-notch-top {
+  top: calc(var(--notch) * -1 - 2px);
+}
+
+.ticket-notch-bottom {
+  bottom: calc(var(--notch) * -1 - 2px);
+}
+
+@media (width >= 640px) {
+  .ticket {
+    --stub: 148px;
+  }
+}
+
+@media (width >= 900px) {
+  .ticket-featured {
+    --stub: 264px;
+    --notch: 10px;
+  }
+}
+
+.ticket-terms {
+  interpolate-size: allow-keywords;
+}
+
+.ticket-terms::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 220ms var(--ease-out),
+    content-visibility 220ms allow-discrete;
+}
+
+.ticket-terms[open]::details-content {
+  height: auto;
+}
+
+.ticket-terms[open] .ticket-terms-chevron {
+  rotate: 180deg;
+}
+
+.ticket-terms-chevron {
+  transition: rotate 220ms var(--ease-out);
+}
