@@ -61,18 +61,33 @@ export function changeVariant({ line }: DetailedLine, target: Variant) {
   const isTarget = (candidate: { productId: string; variantId: string }) =>
     candidate.productId === productId && candidate.variantId === target.id
 
-  const existing = useBag.getState().lines.find(isTarget)
+  const before = useBag.getState().lines
+  const existing = before.find(isTarget)
   useBag.getState().changeVariant(productId, variantId, target.id)
   focusLater(variantSelectId(productId, target.id))
 
   const merged = useBag.getState().lines.find(isTarget)
   if (!existing || !merged) return
 
+  const originals = before
+    .map((original, index) => ({ line: original, index }))
+    .filter(({ line: original }) => original.productId === productId)
+    .filter(({ line: original }) => original.variantId === variantId || isTarget(original))
+
   const capped = merged.qty < qty + existing.qty
   toast({
     message: capped
       ? `Merged with the ${target.label} line. Quantity capped at ${merged.qty}.`
       : `Merged with the ${target.label} line. Quantity is now ${merged.qty}.`,
+    action: {
+      label: 'Undo',
+      onAction: () => {
+        const bag = useBag.getState()
+        bag.remove(productId, target.id)
+        originals.forEach((original) => bag.restore(original.line, original.index))
+        focusLater(variantSelectId(productId, variantId))
+      },
+    },
   })
 }
 

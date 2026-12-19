@@ -66,17 +66,19 @@ export function BagLineRow({ detailed }: { detailed: DetailedLine }) {
         )}
       </div>
 
-      <div className="col-span-2 flex items-center justify-between gap-4 sm:col-span-1 sm:col-start-3 sm:row-span-3 sm:row-start-1 sm:flex-col-reverse sm:items-end">
-        <div className="flex items-center gap-3 sm:flex-col-reverse sm:items-end sm:gap-2">
+      <div className="col-span-2 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 sm:col-span-1 sm:col-start-3 sm:row-span-3 sm:row-start-1 sm:flex-col-reverse sm:flex-nowrap sm:items-end">
+        <div className="flex flex-col gap-2 sm:flex-col-reverse sm:items-end">
           <Stepper
             label={`Quantity, ${lineName}`}
             value={line.qty}
             max={MAX_QTY}
             onChange={(qty) => setQty(line.productId, line.variantId, qty)}
           />
-          {line.qty >= MAX_QTY && <p className="label-mono text-ink-2">Limit {MAX_QTY} per lot</p>}
+          {line.qty >= MAX_QTY && (
+            <p className="label-mono whitespace-nowrap text-ink-2">Limit {MAX_QTY} per lot</p>
+          )}
         </div>
-        <p className="display text-[30px] tabular-nums sm:text-[34px]">
+        <p className="display ml-auto text-[clamp(24px,7.5vw,30px)] tabular-nums sm:text-[34px]">
           <VisuallyHidden>Line total </VisuallyHidden>
           {formatINR(lineTotal)}
         </p>

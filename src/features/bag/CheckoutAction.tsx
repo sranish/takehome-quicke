@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { formatINR } from '@/domain/money'
+import { useHeightVariable } from '@/hooks/useHeightVariable'
 
 type CheckoutProps = {
   payable: number
@@ -36,15 +36,7 @@ export function PanelCheckout({ payable, blockedCount }: CheckoutProps) {
 }
 
 export function CheckoutBar({ payable, blockedCount }: CheckoutProps) {
-  const bar = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const height = bar.current?.offsetHeight ?? 0
-    document.documentElement.style.setProperty('--toast-offset', `${height}px`)
-    return () => {
-      document.documentElement.style.removeProperty('--toast-offset')
-    }
-  }, [blockedCount])
+  const bar = useHeightVariable<HTMLDivElement>('--toast-offset')
 
   return (
     <div

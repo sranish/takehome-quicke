@@ -1,5 +1,6 @@
 import PageTitle from '@/components/layout/PageTitle'
 import { Button } from '@/components/ui/Button'
+import { CatalogueError } from '@/components/ui/CatalogueError'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { useProducts } from '@/hooks/useProducts'
 import { useWishlist } from '@/store/wishlist'
@@ -48,13 +49,11 @@ export default function ListingScreen() {
       />
 
       {status === 'error' ? (
-        <div role="alert" className="-mt-px">
-          <EmptyState
-            title="The catalogue did not load."
-            body="The yard did not answer the request. Check the connection, then try again."
-            action={<Button onClick={retry}>Retry</Button>}
-          />
-        </div>
+        <CatalogueError
+          body="The yard did not answer the request. Check the connection, then try again."
+          onRetry={retry}
+          className="border-t border-line"
+        />
       ) : (
         <>
           <Toolbar query={query} counts={counts} onChange={update} searchFor={searchFor} />
@@ -86,12 +85,7 @@ export default function ListingScreen() {
           )}
 
           {status === 'ready' && lots.length > 0 && (
-            <>
-              <LotGrid lots={lots} withFeature={withFeature} />
-              <p className="label-mono py-6 text-ink-2">
-                End of catalogue. Lots are sold as found.
-              </p>
-            </>
+            <LotGrid lots={lots} withFeature={withFeature} />
           )}
         </>
       )}

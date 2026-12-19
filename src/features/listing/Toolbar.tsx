@@ -1,8 +1,9 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { cx } from '@/components/ui/cx'
 import { Icon } from '@/components/ui/Icon'
 import { IconButton } from '@/components/ui/IconButton'
+import { useHeightVariable } from '@/hooks/useHeightVariable'
 import {
   categories,
   priceBands,
@@ -25,11 +26,27 @@ type ToolbarProps = {
 export function Toolbar({ query, counts, onChange, searchFor }: ToolbarProps) {
   const [filtersOpen, setFiltersOpen] = useState(false)
   const filtersId = useId()
+  const toolbar = useHeightVariable<HTMLDivElement>('--toolbar-h')
+  const tabStrip = useRef<HTMLElement>(null)
+  const countsShown = counts !== null
   const activeFilters =
     Number(query.price !== 'any') + Number(query.inStockOnly) + Number(query.savedOnly)
 
+  useEffect(() => {
+    const strip = tabStrip.current
+    const tab = strip?.querySelector('[aria-current]')
+    if (!strip || !tab) return
+    const stripBox = strip.getBoundingClientRect()
+    const tabBox = tab.getBoundingClientRect()
+    if (tabBox.left < stripBox.left) {
+      strip.scrollLeft += tabBox.left - stripBox.left
+    } else if (tabBox.right > stripBox.right) {
+      strip.scrollLeft += tabBox.right - stripBox.right
+    }
+  }, [query.category, countsShown])
+
   return (
-    <div className="sticky top-(--header-h) z-20 border-b border-line bg-ground">
+    <div ref={toolbar} className="sticky top-(--header-h) z-20 border-b border-line bg-ground">
       <div className="flex border-b border-line">
         <SearchBox value={query.search} onChange={(search) => onChange({ search }, 'replace')} />
         <ToolbarSelect
@@ -43,6 +60,7 @@ export function Toolbar({ query, counts, onChange, searchFor }: ToolbarProps) {
 
       <div className="flex flex-wrap">
         <nav
+          ref={tabStrip}
           aria-label="Category"
           className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none]"
         >
@@ -65,7 +83,7 @@ export function Toolbar({ query, counts, onChange, searchFor }: ToolbarProps) {
           aria-expanded={filtersOpen}
           aria-controls={filtersId}
           onClick={() => setFiltersOpen(!filtersOpen)}
-          className="label-mono flex h-12 shrink-0 items-center gap-2 border-l border-line pl-3 font-medium md:hidden"
+          className="label-mono flex h-12 shrink-0 items-center gap-2 border-l border-line pl-3 font-medium lg:hidden"
         >
           Filters
           {activeFilters > 0 && (
@@ -82,7 +100,7 @@ export function Toolbar({ query, counts, onChange, searchFor }: ToolbarProps) {
           role="group"
           aria-label="Filters"
           className={cx(
-            'w-full flex-wrap items-center gap-x-6 border-t border-line md:flex md:w-auto md:flex-nowrap md:gap-x-5 md:border-t-0',
+            'w-full flex-wrap items-center gap-x-6 border-t border-line lg:flex lg:w-auto lg:flex-nowrap lg:gap-x-5 lg:border-t-0',
             filtersOpen ? 'flex' : 'hidden',
           )}
         >
@@ -91,7 +109,7 @@ export function Toolbar({ query, counts, onChange, searchFor }: ToolbarProps) {
             value={query.price}
             options={priceBands}
             onChange={(price: PriceBandId) => onChange({ price })}
-            className="w-full border-b border-line-soft max-sm:[&>select]:pl-0 md:w-auto md:border-b-0 md:border-l md:border-line"
+            className="w-full border-b border-line-soft max-lg:[&>label]:left-0 max-sm:[&>select]:pl-0 sm:max-lg:[&>select]:pl-14 lg:w-auto lg:border-b-0 lg:border-l lg:border-line"
           />
           <Toggle
             label="In stock only"

@@ -6,10 +6,12 @@ import { isInStock } from './listingQuery'
 import { LotPlate } from './LotPlate'
 import { useWideLayout } from './useWideLayout'
 
-const grid = 'grid grid-cols-2 border-l border-t border-line md:grid-cols-3 lg:grid-cols-4'
+const grid =
+  'relative grid grid-cols-2 border-l border-t border-line after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-line md:grid-cols-3 lg:grid-cols-4'
 const cell = 'flex min-w-0 flex-col border-b border-r border-line'
 const featureCell = `${cell} col-span-2 md:row-span-2`
 const cellBody = 'flex flex-1 flex-col p-2.5 md:p-4'
+const FIRST_ROW_CELLS = 4
 
 type LotGridProps = {
   lots: Product[]
@@ -18,24 +20,29 @@ type LotGridProps = {
 
 export function LotGrid({ lots, withFeature }: LotGridProps) {
   return (
-    <ul className={grid}>
-      {lots.map((product, position) =>
-        withFeature && position === 0 ? (
-          <FeatureCell key={product.id} product={product} />
-        ) : (
-          <LotCell key={product.id} product={product} />
-        ),
-      )}
-    </ul>
+    <div>
+      <ul className={grid}>
+        {lots.map((product, position) =>
+          withFeature && position === 0 ? (
+            <FeatureCell key={product.id} product={product} />
+          ) : (
+            <LotCell key={product.id} product={product} eager={position < FIRST_ROW_CELLS} />
+          ),
+        )}
+      </ul>
+      <p className="label-mono -mt-px border border-line px-2.5 py-4 text-ink-2 md:px-4">
+        End of catalogue. Lots are sold as found.
+      </p>
+    </div>
   )
 }
 
-function LotCell({ product }: { product: Product }) {
+function LotCell({ product, eager }: { product: Product; eager: boolean }) {
   return (
     <li className={cell}>
       <article className="flex flex-1 flex-col">
         <div className={cellBody}>
-          <LotPlate product={product} dimmed={!isInStock(product)} />
+          <LotPlate product={product} eager={eager} dimmed={!isInStock(product)} />
           <p className="label-mono mt-3 truncate text-ink-2 max-md:tracking-normal">
             {product.brand}
           </p>

@@ -3,19 +3,19 @@ import { Link } from 'react-router'
 import { Button } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { coupons } from '@/data/coupons'
-import { rankCoupons } from '@/domain/coupons'
+import { bestOf, rankCoupons } from '@/domain/coupons'
 import { formatINR } from '@/domain/money'
 import type { DetailedLine } from '@/domain/types'
 import { useTotals } from '@/hooks/useTotals'
 import { removeCoupon } from './bagActions'
 
+const APPLY_LINK_ID = 'bag-apply-coupon'
+
 function useBestOfferHint(lines: DetailedLine[]): string {
   return useMemo(() => {
-    const top = rankCoupons(coupons, lines, new Date())[0]
-    if (!top || top.evaluation.status !== 'available' || top.evaluation.discount === 0) {
-      return 'Nothing unlocks at this bag value yet'
-    }
-    return `Best: ${formatINR(top.evaluation.discount)} off with ${top.coupon.code}`
+    const best = bestOf(rankCoupons(coupons, lines, new Date()))
+    if (!best) return 'Nothing unlocks at this bag value yet'
+    return `Best: ${formatINR(best.discount)} off with ${best.coupon.code}`
   }, [lines])
 }
 
@@ -26,6 +26,7 @@ export function CouponRow() {
   if (!coupon || !couponState) {
     return (
       <Link
+        id={APPLY_LINK_ID}
         to="/bag/coupons"
         className="flex min-h-16 items-center justify-between gap-4 border border-line bg-panel py-3 pr-3 pl-4 transition-colors duration-120 hover:bg-well"
       >
@@ -43,13 +44,7 @@ export function CouponRow() {
   return (
     <div>
       <div className="flex items-stretch border border-line bg-panel">
-        <p
-          className={
-            active
-              ? 'label-mono flex items-center border-r border-dashed border-line px-4 font-semibold'
-              : 'label-mono flex items-center border-r border-dashed border-line px-4 text-ink-2 line-through'
-          }
-        >
+        <p className="label-mono flex items-center border-r border-dashed border-line px-4 font-semibold">
           {coupon.code}
         </p>
         <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 pr-4 pl-4">
@@ -59,13 +54,16 @@ export function CouponRow() {
                 Saves <span className="font-semibold">{formatINR(couponState.discount)}</span>
               </>
             ) : (
-              `Paused. ${couponState.reason}.`
+              <span className="font-semibold">Paused</span>
             )}
           </p>
           <Button
             variant="link"
             aria-label={`Remove coupon ${coupon.code}`}
-            onClick={() => removeCoupon(coupon.code)}
+            onClick={() => {
+              removeCoupon(coupon.code)
+              requestAnimationFrame(() => document.getElementById(APPLY_LINK_ID)?.focus())
+            }}
           >
             Remove
           </Button>
