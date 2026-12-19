@@ -44,7 +44,7 @@ function TrustLine({ className }: { className?: string }) {
   return (
     <p className={cx('flex items-start gap-2 text-[13px] text-ink-2', className)}>
       <Icon name="lock" size={16} className="mt-px shrink-0" />
-      Mock checkout. No real payment is taken and nothing you type is stored.
+      Mock checkout. No real payment is taken and card details are never stored.
     </p>
   )
 }
