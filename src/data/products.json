@@ -1,0 +1,675 @@
+[
+  {
+    "id": "heat-shield-tile-scorched",
+    "lot": "LOT 001",
+    "brand": "Canaveral Yard",
+    "name": "Heat shield tile, scorched",
+    "category": "hardware",
+    "price": 12499,
+    "mrp": 15999,
+    "images": ["/plates/lot-001-a.jpg", "/plates/lot-001-b.jpg"],
+    "variantLabel": "Grade",
+    "variants": [
+      {
+        "id": "flown",
+        "label": "Flown",
+        "inStock": true
+      },
+      {
+        "id": "ground-spare",
+        "label": "Ground spare",
+        "inStock": true
+      },
+      {
+        "id": "replica",
+        "label": "Replica",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      {
+        "label": "Mass",
+        "value": "410 g"
+      },
+      {
+        "label": "Origin",
+        "value": "Underside, bay 4"
+      },
+      {
+        "label": "Era",
+        "value": "1984"
+      }
+    ],
+    "blurb": "Came back from orbit darker than it left, serial stencil still legible."
+  },
+  {
+    "id": "flight-jacket-ground-crew-issue",
+    "lot": "LOT 002",
+    "brand": "Baikonur Surplus",
+    "name": "Flight jacket, ground crew issue",
+    "category": "wearables",
+    "price": 8999,
+    "mrp": 11999,
+    "images": ["/plates/lot-002-a.jpg"],
+    "variantLabel": "Size",
+    "variants": [
+      {
+        "id": "s",
+        "label": "S",
+        "inStock": false
+      },
+      {
+        "id": "m",
+        "label": "M",
+        "inStock": true
+      },
+      {
+        "id": "l",
+        "label": "L",
+        "inStock": true
+      },
+      {
+        "id": "xl",
+        "label": "XL",
+        "inStock": false
+      }
+    ],
+    "specs": [
+      {
+        "label": "Mass",
+        "value": "2.1 kg"
+      },
+      {
+        "label": "Origin",
+        "value": "Pad 31 stores"
+      },
+      {
+        "label": "Era",
+        "value": "1961"
+      }
+    ],
+    "blurb": "Shearling, fur hood, two patch pockets, worn by someone who never left the ground."
+  },
+  {
+    "id": "freeze-dried-ice-cream-neapolitan",
+    "lot": "LOT 003",
+    "brand": "Kourou Dry Goods",
+    "name": "Freeze-dried ice cream, neapolitan",
+    "category": "provisions",
+    "price": 249,
+    "mrp": 299,
+    "images": ["/plates/lot-003-a.jpg"],
+    "variantLabel": "Flavour",
+    "variants": [
+      {
+        "id": "neapolitan",
+        "label": "Neapolitan",
+        "inStock": true
+      },
+      {
+        "id": "vanilla-only",
+        "label": "Vanilla only",
+        "inStock": false
+      },
+      {
+        "id": "chocolate-only",
+        "label": "Chocolate only",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      {
+        "label": "Mass",
+        "value": "28 g"
+      },
+      {
+        "label": "Origin",
+        "value": "Galley locker C"
+      },
+      {
+        "label": "Era",
+        "value": "1989"
+      }
+    ],
+    "blurb": "Three flavours, zero moisture, never flown by anyone who will admit it."
+  },
+  {
+    "id": "mission-patch-unflown",
+    "lot": "LOT 004",
+    "brand": "Canaveral Yard",
+    "name": "Mission patch, unflown",
+    "category": "wearables",
+    "price": 499,
+    "mrp": 499,
+    "images": ["/plates/lot-004-a.jpg", "/plates/lot-004-b.jpg"],
+    "variantLabel": "Mission",
+    "variants": [
+      {
+        "id": "mercury-3",
+        "label": "Mercury 3",
+        "inStock": true
+      },
+      {
+        "id": "apollo-14",
+        "label": "Apollo 14",
+        "inStock": true
+      },
+      {
+        "id": "gemini-5",
+        "label": "Gemini 5",
+        "inStock": false
+      }
+    ],
+    "specs": [
+      {
+        "label": "Mass",
+        "value": "12 g"
+      },
+      {
+        "label": "Origin",
+        "value": "Gift shop overstock"
+      },
+      {
+        "label": "Era",
+        "value": "1961 to 1971"
+      }
+    ],
+    "blurb": "Still sealed in the gift shop bag it was sold in, so it has been nowhere."
+  },
+  {
+    "id": "regolith-simulant-250-g",
+    "lot": "LOT 005",
+    "brand": "Tanegashima Works",
+    "name": "Regolith simulant, 250 g",
+    "category": "fragments",
+    "price": 799,
+    "mrp": 999,
+    "images": ["/plates/lot-005-a.jpg"],
+    "variantLabel": "Grade",
+    "variants": [
+      {
+        "id": "fine",
+        "label": "Fine",
+        "inStock": true
+      },
+      {
+        "id": "coarse",
+        "label": "Coarse",
+        "inStock": true
+      },
+      {
+        "id": "mixed",
+        "label": "Mixed",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      {
+        "label": "Mass",
+        "value": "250 g"
+      },
+      {
+        "label": "Origin",
+        "value": "Test bed 2"
+      },
+      {
+        "label": "Era",
+        "value": "2019"
+      }
+    ],
+    "blurb": "Looks like the Moon, behaves like the Moon, quarried nowhere near it."
+  },
+  {
+    "id": "toggle-switch-panel",
+    "lot": "LOT 006",
+    "brand": "Sriharikota Spares",
+    "name": "Toggle switch panel",
+    "category": "hardware",
+    "price": 3499,
+    "mrp": 4999,
+    "images": ["/plates/lot-006-a.jpg", "/plates/lot-006-b.jpg"],
+    "variantLabel": "Finish",
+    "variants": [
+      {
+        "id": "matte-black",
+        "label": "Matte black",
+        "inStock": true
+      },
+      {
+        "id": "bare-alloy",
+        "label": "Bare alloy",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      {
+        "label": "Mass",
+        "value": "640 g"
+      },
+      {
+        "label": "Origin",
+        "value": "Left console"
+      },
+      {
+        "label": "Era",
+        "value": "2006"
+      }
+    ],
+    "blurb": "Three toggles and a row of lamps, wired to nothing, satisfying regardless."
+  },
+  {
+    "id": "launch-day-press-kit",
+    "lot": "LOT 007",
+    "brand": "Canaveral Yard",
+    "name": "Launch day press kit",
+    "category": "paper",
+    "price": 649,
+    "mrp": 1299,
+    "images": ["/plates/lot-007-a.jpg"],
+    "variantLabel": "Grade",
+    "variants": [
+      {
+        "id": "sealed",
+        "label": "Sealed",
+        "inStock": true
+      },
+      {
+        "id": "thumbed",
+        "label": "Thumbed",
+        "inStock": true
+      },
+      {
+        "id": "coffee-ring",
+        "label": "Coffee ring",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      {
+        "label": "Mass",
+        "value": "180 g"
+      },
+      {
+        "label": "Origin",
+        "value": "Press site bleachers"
+      },
+      {
+        "label": "Era",
+        "value": "2009"
+      }
+    ],
+    "blurb": "Printed for a launch that slipped twice, handed out anyway."
+  },
+  {
+    "id": "pressure-gloves-pair",
+    "lot": "LOT 008",
+    "brand": "Baikonur Surplus",
+    "name": "Pressure gloves, pair",
+    "category": "wearables",
+    "price": 18499,
+    "mrp": 24999,
+    "images": ["/plates/lot-008-a.jpg", "/plates/lot-008-b.jpg"],
+    "variantLabel": "Size",
+    "variants": [
+      {
+        "id": "s",
+        "label": "S",
+        "inStock": true
+      },
+      {
+        "id": "m",
+        "label": "M",
+        "inStock": true
+      },
+      {
+        "id": "l",
+        "label": "L",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      {
+        "label": "Mass",
+        "value": "780 g"
+      },
+      {
+        "label": "Origin",
+        "value": "Suit locker 3"
+      },
+      {
+        "label": "Era",
+        "value": "1965"
+      }
+    ],
+    "blurb": "A left and a right from the same suit, which is rarer than it sounds."
+  },
+  {
+    "id": "ration-packs-foil-wrapped",
+    "lot": "LOT 009",
+    "brand": "Kourou Dry Goods",
+    "name": "Ration packs, foil wrapped",
+    "category": "provisions",
+    "price": 1299,
+    "mrp": 1599,
+    "images": ["/plates/lot-009-a.jpg", "/plates/lot-009-b.jpg"],
+    "variantLabel": "Mass",
+    "variants": [
+      {
+        "id": "1-2-kg",
+        "label": "1.2 kg",
+        "inStock": true
+      },
+      {
+        "id": "2-4-kg",
+        "label": "2.4 kg",
+        "inStock": true
+      },
+      {
+        "id": "4-8-kg",
+        "label": "4.8 kg",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      {
+        "label": "Mass",
+        "value": "From 1.2 kg"
+      },
+      {
+        "label": "Origin",
+        "value": "Pantry module"
+      },
+      {
+        "label": "Era",
+        "value": "1965"
+      }
+    ],
+    "blurb": "Foil wrapped, hand labelled, contents best described as beige."
+  },
+  {
+    "id": "solar-cell-offcut",
+    "lot": "LOT 010",
+    "brand": "Tanegashima Works",
+    "name": "Solar cell offcut",
+    "category": "hardware",
+    "price": 1999,
+    "mrp": 4999,
+    "images": ["/plates/lot-010-a.jpg"],
+    "variantLabel": "Grade",
+    "variants": [
+      {
+        "id": "flown",
+        "label": "Flown",
+        "inStock": true
+      },
+      {
+        "id": "ground-spare",
+        "label": "Ground spare",
+        "inStock": false
+      },
+      {
+        "id": "replica",
+        "label": "Replica",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      {
+        "label": "Mass",
+        "value": "9 g"
+      },
+      {
+        "label": "Origin",
+        "value": "Array wing B"
+      },
+      {
+        "label": "Era",
+        "value": "2004"
+      }
+    ],
+    "blurb": "Trimmed from a wing array before flight, still produces a sulky half volt."
+  },
+  {
+    "id": "thermal-blanket-swatch",
+    "lot": "LOT 011",
+    "brand": "Sriharikota Spares",
+    "name": "Thermal blanket swatch",
+    "category": "fragments",
+    "price": 349,
+    "mrp": 499,
+    "images": ["/plates/lot-011-a.jpg"],
+    "variantLabel": "Length",
+    "variants": [
+      {
+        "id": "0-5-m",
+        "label": "0.5 m",
+        "inStock": true
+      },
+      {
+        "id": "1-m",
+        "label": "1 m",
+        "inStock": true
+      },
+      {
+        "id": "3-m",
+        "label": "3 m",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      {
+        "label": "Mass",
+        "value": "40 g per metre"
+      },
+      {
+        "label": "Origin",
+        "value": "Payload bay liner"
+      },
+      {
+        "label": "Era",
+        "value": "1997"
+      }
+    ],
+    "blurb": "Aluminised film cut from a payload bay liner, reflects most things including questions."
+  },
+  {
+    "id": "pilots-logbook-rotorcraft",
+    "lot": "LOT 012",
+    "brand": "Tanegashima Works",
+    "name": "Pilot's logbook, rotorcraft",
+    "category": "paper",
+    "price": 2499,
+    "mrp": 2499,
+    "images": ["/plates/lot-012-a.jpg", "/plates/lot-012-b.jpg"],
+    "variantLabel": "Grade",
+    "variants": [
+      {
+        "id": "half-filled",
+        "label": "Half filled",
+        "inStock": true
+      },
+      {
+        "id": "blank",
+        "label": "Blank",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      {
+        "label": "Mass",
+        "value": "310 g"
+      },
+      {
+        "label": "Origin",
+        "value": "Hangar office"
+      },
+      {
+        "label": "Era",
+        "value": "2021"
+      }
+    ],
+    "blurb": "Rotorcraft log with entries in ink, later pages blank and available."
+  },
+  {
+    "id": "core-rope-memory-plane",
+    "lot": "LOT 013",
+    "brand": "Sriharikota Spares",
+    "name": "Core rope memory plane",
+    "category": "hardware",
+    "price": 21999,
+    "mrp": 23199,
+    "images": ["/plates/lot-013-a.jpg", "/plates/lot-013-b.jpg"],
+    "variantLabel": "Grade",
+    "variants": [
+      {
+        "id": "flown",
+        "label": "Flown",
+        "inStock": false
+      },
+      {
+        "id": "ground-spare",
+        "label": "Ground spare",
+        "inStock": false
+      }
+    ],
+    "specs": [
+      {
+        "label": "Mass",
+        "value": "1.4 kg"
+      },
+      {
+        "label": "Origin",
+        "value": "Guidance bay"
+      },
+      {
+        "label": "Era",
+        "value": "1968"
+      }
+    ],
+    "blurb": "Software you can see, woven by hand through ferrite cores, not restocked often."
+  },
+  {
+    "id": "meteorite-fragment-uncut",
+    "lot": "LOT 014",
+    "brand": "Baikonur Surplus",
+    "name": "Meteorite fragment, uncut",
+    "category": "fragments",
+    "price": 6999,
+    "mrp": 9999,
+    "images": ["/plates/lot-014-a.jpg", "/plates/lot-014-b.jpg"],
+    "variantLabel": "Mass",
+    "variants": [
+      {
+        "id": "40-g",
+        "label": "40 g",
+        "inStock": true
+      },
+      {
+        "id": "120-g",
+        "label": "120 g",
+        "inStock": true
+      },
+      {
+        "id": "300-g",
+        "label": "300 g",
+        "inStock": false
+      }
+    ],
+    "specs": [
+      {
+        "label": "Mass",
+        "value": "From 40 g"
+      },
+      {
+        "label": "Origin",
+        "value": "Strewn field, east"
+      },
+      {
+        "label": "Era",
+        "value": "4.5 bn years"
+      }
+    ],
+    "blurb": "A slice of something older than the yard, the planet and the paperwork."
+  },
+  {
+    "id": "drink-pouch-lime-rehydratable",
+    "lot": "LOT 015",
+    "brand": "Kourou Dry Goods",
+    "name": "Drink pouch, lime, rehydratable",
+    "category": "provisions",
+    "price": 199,
+    "mrp": 349,
+    "images": ["/plates/lot-015-a.jpg"],
+    "variantLabel": "Flavour",
+    "variants": [
+      {
+        "id": "lime",
+        "label": "Lime",
+        "inStock": true
+      },
+      {
+        "id": "orange",
+        "label": "Orange",
+        "inStock": true
+      },
+      {
+        "id": "grape",
+        "label": "Grape",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      {
+        "label": "Mass",
+        "value": "35 g dry"
+      },
+      {
+        "label": "Origin",
+        "value": "Galley locker A"
+      },
+      {
+        "label": "Era",
+        "value": "2019"
+      }
+    ],
+    "blurb": "Add water through the port, knead for a minute, expect green."
+  },
+  {
+    "id": "pressure-helmet-visor-scratched",
+    "lot": "LOT 016",
+    "brand": "Canaveral Yard",
+    "name": "Pressure helmet, visor scratched",
+    "category": "wearables",
+    "price": 14999,
+    "mrp": 14999,
+    "images": ["/plates/lot-016-a.jpg"],
+    "variantLabel": "Size",
+    "variants": [
+      {
+        "id": "m",
+        "label": "M",
+        "inStock": true
+      },
+      {
+        "id": "l",
+        "label": "L",
+        "inStock": true
+      }
+    ],
+    "specs": [
+      {
+        "label": "Mass",
+        "value": "1.9 kg"
+      },
+      {
+        "label": "Origin",
+        "value": "Suit locker 1"
+      },
+      {
+        "label": "Era",
+        "value": "1961"
+      }
+    ],
+    "blurb": "One pressure helmet with a scuffed visor and a neck ring that still locks."
+  }
+]
